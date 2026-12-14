@@ -73,7 +73,71 @@ const verifyEmailController = async (req, res) => {
     })
 }
 
+const loginController = async (req, res) => {
+  const { email, password } = req.body;
+  let existingUser = await User.findOne({ email : email });
+        if (!existingUser) {
+            return res.json({
+                success: false,
+                message: "User not found",
+            })
+        }
+        if(existingUser.password !== password){
+            return res.json({
+                success: false,
+                message: "Incorrect password",
+            })
+        }
+        let passwordMatch = bcrypt.compareSync(password, 10)
+        if(!passwordMatch){
+            return res.json({
+                success: false,
+                message: "Incorrect password",
+            })
+        }
+        res.json({
+            success: true,
+            message: "Login successful",
+        })
+
+        let token = jwt.sign({
+          id: existingUser._id,
+          email: existingUser.email,
+          role: existingUser.role,
+        },process.env.JWT_SECRET,{expiresIn: "1d"});
+
+        res.json({
+          success: true,
+          message: "Login successful",
+          token: token,
+        })
+}
+
+const forgotPasswordController = async (req, res) => {
+  const {email} = req.body;
+
+  let existingUser = await User.findOne({ email : email });
+  if (!email){
+    return res.json({
+      success : false,
+      message : "Email is required",
+    })
+  }
+        if (!existingUser) {
+            return res.json({
+                success: false,
+                message: "User not found",
+            })
+        }
+
+        jwt.sign({
+          id: existingUser._id,
+        },process.env.JWT_SECRET,{expiresIn: "1d"},)
+        
+}
+
 module.exports = {
     registrationController,
-    verifyEmailController
+    verifyEmailController,
+    loginController,
 };
