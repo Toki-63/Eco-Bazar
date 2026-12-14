@@ -6,7 +6,7 @@ const connectDb = require("./config/connectDb");
 const token = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
 
-const { verifyEmailController, registrationController, loginController } = require("./controllers/authController");
+const { verifyEmailController, registrationController, loginController, forgotPasswordController, resetPasswordController } = require("./controllers/authController");
 
 
 //mongodb+srv://Eco-Bazar:DyUW5dQe0AFdt4d6@cluster0.ikx8vhh.mongodb.net/
@@ -19,6 +19,8 @@ connectDb();
 app.post("/registration", registrationController);
 app.get("/verify-email/:token", verifyEmailController);
 app.post("/login", loginController);
+app.post("/forgot-password", forgotPasswordController);
+app.post("/resetPassword/:token", resetPasswordController);
 
 
 const PORT = process.env.PORT || 5000;

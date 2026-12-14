@@ -1,4 +1,5 @@
 const { verifyEmail } = require("../utilities/emailSender");
+const {forgotPasswordEmail} = require("../utilities/emailSender");
 
 const registrationController = async (req, res) => {
   const { name, email, password, confirmPassword } = req.body;
@@ -133,11 +134,64 @@ const forgotPasswordController = async (req, res) => {
         jwt.sign({
           id: existingUser._id,
         },process.env.JWT_SECRET,{expiresIn: "1d"},)
+
+        await forgotPasswordEmail(existingUser.email, token);
+
+        res.json({
+          success: true,
+          message: "Password reset email sent",
+        })
         
+}
+
+const resetPasswordController = async (req, res) => {
+  const { token } = req.params;
+  const { password, confirmPassword } = req.body;
+
+  if(!password || !confirmPassword){
+    return res.json({
+      success : false,
+      message : "Password and confirm password are required",
+    })
+  }
+  if(newPassword !== confirmPassword){
+    return res.json({
+      success : false,
+      message : "Passwords do not match",
+    })
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, async (err, decoded) => {
+    if (err){
+      return res.json({
+        success : false,
+        message : "Invalid or expired token",
+      })
+    }
+    const {id} = decoded;
+    const existingUser = await User.findOne({ _id : id });
+
+    if(!existingUser){
+      return res.json({
+        success : false,
+        message : "User not found",
+      })
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    existingUser.password = hashedPassword;
+    await existingUser.save();
+
+    res.json({
+      success : true,
+      message : "Password reset successful",
+    })
+  })
 }
 
 module.exports = {
     registrationController,
     verifyEmailController,
     loginController,
+    forgotPasswordController,
+    resetPasswordController,
 };
