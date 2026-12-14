@@ -1,0 +1,9 @@
+# Figma Design Guide (extracted from the file)
+**Pages in file:** Info; Internal Only Canvas (tokens); Style Guide; Website (28 frames); Main Components.
+**Colors:** primary #00b207 (hover used: #2c742f), bright #83bd38, success #49b453, success dark #3c7742, success xdark #013404, warning #ff8a00, error #ea4b48. Grays: 50 #f2f2f2, 100 #e6e6e6, 200 #ccc, 300 #b3b3b3, 400 #999, 500 #808080, 600 #666, 700 #4d4d4d, 800 #333, 900 #1a1a1a. Forest scale 50 #edf2ee to 900 #002603. Other file colors: #9a9caa, #272343, #262f56, #668067.
+**Typography:** Poppins (Regular 400, Medium 500, SemiBold 600). Display 72, H1 56, H2 48, H3 40, H4 36, H5 32 (line-height 1.2). Body XXL 24, XL 20, Large 18, Medium 16, Small 14 (1.5), Tiny 12 (1.3). Caps labels 10 to 16px, letter-spacing 2 to 3px. Script accent: Segoe Script (fallback Dancing Script). Inter, Roboto, DM Sans appear in a few places.
+**Layout:** frames 1920px wide, content width 1320px, Bootstrap-5 12-column grid.
+**Frames (Website page):** 01-05 Homepage variants, 06 Newsletter Popup, 07-08 Shop, 09 Quick View, 10-12 Product Detail (description/additional info/feedback), 13 Cart Popup, 14 unnamed, 15 Cart, 16 Checkout, 17 Blog List, 18 Single Blog, 19 About, 20 Contact, 21 Sign In, 22 Create Account, 23 Dashboard, 24 Order History, 25 Order Details, 26 Settings, 27 FAQs, 28 404.
+**Assets:** originals in the `.fig` zip `images/` (hash-named). Exported to `public/assets/{products,banners,instagram,people,blog}`.
+**Component styles:** implemented as Tailwind utilities (`.btn`, `.btn-primary`, `.btn-soft`, `.field`) in `src/index.css`. Exact radius/shadow/spacing values are approximations, NOT yet verified against Figma.
+**Responsive:** Figma has no tablet/mobile frames. Breakpoints are inferred (Tailwind defaults); document any decision.

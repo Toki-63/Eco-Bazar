@@ -1,0 +1,11 @@
+# Known Issues
+- `npm install` completed and created `package-lock.json`; it reported 4 dependency audit vulnerabilities (2 moderate, 2 high). No automatic audit fix was applied.
+- `npm run build` succeeds. All currently implemented routes render with mock data and no uncaught browser page errors.
+- Visual fidelity unverified; placeholder text; emoji logo; lucide icons instead of Figma SVGs.
+- The Home hero structure, main image, promo images, copy, and desktop frame dimensions were matched against Figma. The lower discount banner and other page/section layouts still need comparison.
+- About, Blog List, Single Blog, and Dashboard now have responsive page layouts and working frontend-only interactions. Dashboard profile/address, sample orders, and added blog comments are local mock content, not backend data.
+- Product gallery repeats one image; some product images have odd aspect ratios (object-contain used).
+- Fonts load from Google Fonts (network needed); Segoe Script replaced by Dancing Script.
+- No focus trap in drawer; keyboard/contrast checks remain.
+- Full-page Figma comparison and responsive validation remain; the Home hero and new pages were smoke-tested at desktop and 390px.
+- No tests, no lint config.

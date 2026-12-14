@@ -1,0 +1,12 @@
+# Completed
+- Vite/Tailwind/PostCSS config, design tokens, global CSS (btn/field utilities, focus ring, reduced-motion)
+- Layout: top bar, sticky header, search (-> /shop?search=), cart counter, wishlist counter, dark nav with Pages dropdown (Esc closes), mobile menu, Footer, skip link, scroll-to-top
+- CartDrawer (Figma 13): add/remove, Esc/overlay close
+- Home (01): carousel (arrows/dots/swipe/autoplay), feature strip, categories, popular products, discount banner, news, testimonials, Instagram grid
+- Shop (07/08): category + price filter, sort, URL search, pagination, loading/empty/error states
+- Product detail (09-12): gallery thumbs, qty, add to cart, wishlist, tabs; related products (review list/form pending)
+- Cart (15), Checkout (16, client validation + mock submit + success state)
+- Sign In (21), Create Account (22), Forgot Password (client validation, loading/error/success)
+- FAQs (27, accordion), Contact (20 form only), 404 (28)
+- About Us (19), Blog List (17), Single Blog (18; local comment form), User Dashboard (23; mock profile/address/orders)
+- Services layer: axios instance, token storage, auth/product services with documented assumed contracts

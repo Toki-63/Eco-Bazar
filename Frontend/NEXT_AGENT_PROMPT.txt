@@ -1,0 +1,3 @@
+Continue this existing project from its current state. Do not start from scratch. First inspect the project and read the VS_CODE_AGENT_HANDOFF documentation. Preserve all completed work and continue the remaining tasks in priority order. Follow the original Figma design and use React, Vite, and Tailwind CSS for frontend development only. Do not develop or modify the Node.js, Express.js, or MongoDB backend.
+
+Extra context: start with VS_CODE_AGENT_HANDOFF/NEXT_AGENT_INSTRUCTIONS.md. The code has never been installed, built or tested in a browser, so first run npm install, npm run dev and npm run build and fix errors. The original .fig file is not in the zip; ask me for it if you need exact Figma details.
