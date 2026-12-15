@@ -19,18 +19,18 @@ function HomeBanner() {
   return (
     <section aria-label="Featured banners" className="grid overflow-hidden rounded-lg lg:grid-cols-[2.0615fr_1fr] lg:gap-6">
       <div className="relative min-h-[480px] overflow-hidden bg-primary sm:min-h-[520px] lg:min-h-[600px]">
-        <img src="/assets/banners/big.webp" alt="" className="absolute inset-0 h-full w-full object-fill" />
+        <img src="/assets/banners/mixer.png" alt="" className="absolute inset-0 h-full w-full object-fill" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
         <div className="relative flex min-h-[480px] items-center p-8 sm:min-h-[520px] sm:p-12 lg:min-h-[600px] lg:px-[60px] lg:py-0">
           <div className="max-w-[596px]">
-            <h1 className="text-[clamp(32px,3.8vw,48px)] font-semibold leading-[1.2] text-gray-900 lg:h-[116px] lg:w-[596px]">
+            <h1 className="text-[clamp(32px,3.8vw,48px)] font-semibold leading-[1.2] text-white lg:h-[116px] lg:w-[596px]">
               Fresh &amp; Healthy<br />Organic Food
             </h1>
             <div className="mt-7 flex items-center gap-[14px]">
               <span aria-hidden="true" className="h-[65px] w-0.5 shrink-0 bg-gray-300" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xl leading-[30px] text-gray-900">Sale up to</span>
+                  <span className="text-xl leading-[30px] text-white">Sale up to</span>
                   <span className="bg-primary px-3 py-1 text-xl font-medium leading-[30px] text-white">30% OFF</span>
                 </div>
                 <p className="mt-2 text-sm2 text-gray-600">Free shipping on all your order.</p>
