@@ -21,10 +21,10 @@ const userSchema = new Schema({
         type: String,
         required: true
     },
-    // confirmPassword: {
-    //     type: String,
-    //     required: true,
-    // },
+    confirmPassword: {
+        type: String,
+        required: true,
+    },
     // billingAddress: {
     //     firstName: {
     //         type: String,
@@ -69,7 +69,7 @@ const userSchema = new Schema({
     // },
     role: {
         type: String,
-        enum: ['user', 'admin','editor'],
+        enum: ['user', 'admin', 'editor'],
         default: 'user'
     },
     isVerified: {
@@ -78,8 +78,8 @@ const userSchema = new Schema({
 },
 status: {
     type: String,
-    enum: ['approved', 'restricted', 'blocked'],
-    default: 'approved'
+    enum: ['pending', 'approved', 'restricted', 'blocked'],
+    default: 'pending'
 }
 });
 

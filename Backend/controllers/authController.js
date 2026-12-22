@@ -20,14 +20,27 @@ const registrationController = async (req, res) => {
     });
   }
 
+  let existingUser = await User.findOne({ email: email });
+  if (existingUser) {
+    return res.json({
+      success: false,
+      message: "User already exists",
+    });
+  }
+
+  
+
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = new User({
     firstName,
     lastName,
     email,
     password: hashedPassword,
+    confirmPassword: hashedPassword,
   });
   await newUser.save();
+
+
   const token = jwt.sign(
     { id: newUser._id, email: email },
     process.env.JWT_SECRET,
